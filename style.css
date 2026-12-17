@@ -1,0 +1,287 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef3f0;
+    color: #26352e;
+    min-height: 100vh;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+header {
+    background: #174c38;
+    color: white;
+    padding: 28px;
+    border-radius: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    font-size: 27px;
+    letter-spacing: 1px;
+}
+
+header p {
+    margin-top: 8px;
+    color: #c9e4d5;
+}
+
+.status {
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.connected {
+    background: #d1fae5;
+    color: #087443;
+}
+
+.disconnected {
+    background: #fee2e2;
+    color: #b42318;
+}
+
+.connecting {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.connect-section {
+    display: flex;
+    gap: 12px;
+    margin: 25px 0 35px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: none;
+    padding: 13px 22px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    background: #21875b;
+    color: white;
+    transition: 0.2s;
+}
+
+button:hover:not(:disabled) {
+    filter: brightness(0.9);
+}
+
+button:disabled {
+    background: #aab5af;
+    cursor: not-allowed;
+}
+
+#disconnectBtn {
+    background: #64746b;
+}
+
+.monitor-section {
+    margin-bottom: 35px;
+}
+
+h2 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: #174c38;
+    letter-spacing: 1px;
+}
+
+.section-description {
+    color: #829087;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.sensor-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-top: 5px solid #21875b;
+}
+
+.temperature { border-top-color: #e69a42; }
+.humidity { border-top-color: #3299d6; }
+.soil { border-top-color: #9b7653; }
+.outside-temperature { border-top-color: #e6b94a; }
+.outside-humidity { border-top-color: #68a9d9; }
+.outside-soil { border-top-color: #6a9b65; }
+
+.icon {
+    font-size: 30px;
+}
+
+.card h3 {
+    margin: 15px 0;
+    font-size: 15px;
+    color: #66736c;
+}
+
+.value {
+    font-size: 35px;
+    font-weight: bold;
+    color: #174c38;
+}
+
+.value small {
+    font-size: 16px;
+    color: #7b8981;
+}
+
+.raw-value {
+    margin-top: 12px;
+    color: #849189;
+    font-size: 12px;
+}
+
+.device-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+.device-card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    gap: 12px;
+}
+
+.device-card h3 {
+    font-size: 16px;
+}
+
+.pump {
+    border-left: 5px solid #329b71;
+}
+
+.device-on, .device-off {
+    padding: 9px 17px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.device-on {
+    background: #d1fae5;
+    color: #087443;
+}
+
+.device-off {
+    background: #e5e7eb;
+    color: #59636b;
+}
+
+.logger-panel {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-left: 5px solid #21875b;
+}
+
+.logger-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 0;
+    border-bottom: 1px solid #edf1ee;
+    gap: 15px;
+    font-size: 14px;
+}
+
+.logger-info span {
+    color: #829087;
+}
+
+.logger-info strong {
+    color: #174c38;
+    text-align: right;
+}
+
+.recording-on {
+    color: #087443 !important;
+}
+
+.recording-off {
+    color: #849189 !important;
+}
+
+.logger-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.start-btn { background: #21875b; }
+.stop-btn { background: #dc5555; }
+.download-btn { background: #327bb5; }
+
+#loggerMessage {
+    margin-top: 18px;
+    font-size: 13px;
+    color: #849189;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    color: #849189;
+    font-size: 12px;
+    line-height: 2;
+}
+
+@media (max-width: 650px) {
+    .sensor-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    .logger-info {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .logger-buttons {
+        flex-direction: column;
+    }
+
+    .logger-buttons button {
+        width: 100%;
+    }
+}

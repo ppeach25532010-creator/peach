@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Banana Storage</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+    <header>
+        <div>
+            <h1>SMART BANANA STORAGE</h1>
+            <p>Smart Environmental Monitoring System</p>
+        </div>
+        <div id="connectionStatus" class="status disconnected">DISCONNECTED</div>
+    </header>
+
+    <section class="connect-section">
+        <button id="connectBtn">Connect Bluetooth</button>
+        <button id="disconnectBtn" disabled>Disconnect</button>
+    </section>
+
+    <!-- CSV LOGGER -->
+    <section class="monitor-section">
+        <h2>CSV DATA LOGGER</h2>
+        <p class="section-description">Real-time Environmental Data Recording</p>
+
+        <div class="logger-panel">
+            <div class="logger-info">
+                <span>Recording Status</span>
+                <strong id="recordingStatus" class="recording-off">NOT RECORDING</strong>
+            </div>
+            <div class="logger-info">
+                <span>Records Saved</span>
+                <strong id="recordCount">0</strong>
+            </div>
+            <div class="logger-info">
+                <span>Logging Interval</span>
+                <strong>~2 Seconds</strong>
+            </div>
+            <div class="logger-buttons">
+                <button id="startLogBtn" class="start-btn" disabled>Start CSV Recording</button>
+                <button id="stopLogBtn" class="stop-btn" disabled>Stop Recording</button>
+                <button id="downloadCsvBtn" class="download-btn" disabled>Download CSV</button>
+            </div>
+            <p id="loggerMessage">Connect Bluetooth to begin.</p>
+        </div>
+    </section>
+
+    <!-- INSIDE -->
+    <section class="monitor-section">
+        <h2>INSIDE CABINET</h2>
+        <p class="section-description">Environmental conditions inside the storage</p>
+        <div class="sensor-grid">
+
+            <div class="card temperature">
+                <span class="icon">🌡️</span>
+                <h3>Temperature</h3>
+                <div class="value"><span id="temperature">--</span><small> °C</small></div>
+            </div>
+
+            <div class="card humidity">
+                <span class="icon">💧</span>
+                <h3>Air Humidity</h3>
+                <div class="value"><span id="humidity">--</span><small> %</small></div>
+            </div>
+
+            <div class="card soil">
+                <span class="icon">🌱</span>
+                <h3>Soil Moisture</h3>
+                <div class="value"><span id="soilMoisture">--</span><small> %</small></div>
+                <p class="raw-value">Raw Value: <span id="soilRaw">--</span></p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- OUTSIDE -->
+    <section class="monitor-section">
+        <h2>OUTSIDE CABINET</h2>
+        <p class="section-description">External environmental conditions</p>
+        <div class="sensor-grid">
+
+            <div class="card outside-temperature">
+                <span class="icon">☀️</span>
+                <h3>Outside Temperature</h3>
+                <div class="value"><span id="outsideTemperature">--</span><small> °C</small></div>
+            </div>
+
+            <div class="card outside-humidity">
+                <span class="icon">🌤️</span>
+                <h3>Outside Air Humidity</h3>
+                <div class="value"><span id="outsideHumidity">--</span><small> %</small></div>
+            </div>
+
+            <div class="card outside-soil">
+                <span class="icon">🌿</span>
+                <h3>Outside Soil Moisture</h3>
+                <div class="value"><span id="outsideSoilMoisture">--</span><small> %</small></div>
+                <p class="raw-value">Raw Value: <span id="outsideSoilRaw">--</span></p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- DEVICES -->
+    <section class="monitor-section">
+        <h2>DEVICE STATUS</h2>
+        <div class="device-grid">
+
+            <div class="device-card">
+                <h3>🌀 FAN</h3>
+                <span id="fanStatus" class="device-off">OFF</span>
+            </div>
+
+            <div class="device-card pump">
+                <h3>💦 WATER PUMP</h3>
+                <span id="pumpStatus" class="device-off">OFF</span>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>SMART BANANA STORAGE | ESP32 BLE SYSTEM</p>
+        <p id="lastUpdate">Waiting for data...</p>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
